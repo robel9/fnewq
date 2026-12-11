@@ -23,6 +23,9 @@ interface Site {
   support: { phone: string; telegram: string };
 }
 
+/** Chrome and Edge (Android, computers) offer this event; Safari on iPhone does not. */
+interface InstallPrompt extends Event { prompt: () => Promise<void> }
+
 const LANGS: Array<[Lang, string]> = [['en', 'English'], ['am', 'አማርኛ'], ['om', 'Afaan Oromoo']];
 const OWNER = '/owner?start=1', STAFF = '/staff', CUSTOMER = '/?start=1';
 
@@ -69,6 +72,10 @@ export function RoleLanding() {
   const [lang, setLang] = useState<Lang>('en');
   const [menu, setMenu] = useState(false);
   const [site, setSite] = useState<Site | null>(null);
+  // "Download the app": the browser's own install prompt where it has one, otherwise the steps.
+  const [install, setInstall] = useState<InstallPrompt | null>(null);
+  const [installHelp, setInstallHelp] = useState(false);
+  const [installed, setInstalled] = useState(false);
   const L = (k: MessageKey, v?: Record<string, string | number>) => t(lang, k, v);
   const birr = (n: number) => L('owner.birr', { a: n.toLocaleString('en-US') });
 
@@ -77,6 +84,12 @@ export function RoleLanding() {
     if (m && isLang(m[1])) setLang(m[1]);
     // Without it the page still works: pricing and contact details stay hidden.
     apiGet<Site>('/site').then(setSite).catch(() => {});
+    if (window.matchMedia('(display-mode: standalone)').matches) setInstalled(true);
+    const offer = (e: Event) => { e.preventDefault(); setInstall(e as InstallPrompt); };
+    const done = () => { setInstalled(true); setInstall(null); };
+    window.addEventListener('beforeinstallprompt', offer);
+    window.addEventListener('appinstalled', done);
+    return () => { window.removeEventListener('beforeinstallprompt', offer); window.removeEventListener('appinstalled', done); };
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -86,6 +99,11 @@ export function RoleLanding() {
     setLang(l);
     document.cookie = `tc_lang=${l}; path=/; max-age=31536000; samesite=lax`;
   };
+  const download = () => {
+    if (install) install.prompt().then(() => setInstall(null)).catch(() => setInstallHelp(true));
+    else setInstallHelp(!installHelp);
+  };
+
   const langs = LANGS.map(([code, name]) => (
     <button key={code} type="button" className={s.lang} aria-pressed={lang === code} onClick={() => pickLang(code)}>{name}</button>
   ));
@@ -223,6 +241,21 @@ export function RoleLanding() {
             <a href={STAFF} className={s.footerLink}>{L('land.footStaff')}</a>
             <a href={CUSTOMER} className={s.footerLink}>{L('land.footCustomer')}</a>
           </nav>
+          {!installed && (
+            <div>
+              <h3 className={s.footerHead}>{L('land.footApp')}</h3>
+              <button type="button" className={s.footerBtn} aria-expanded={install ? undefined : installHelp} aria-controls={install ? undefined : 'install-help'} onClick={download}>
+                <Icon d="M12 4v11M7 10l5 5 5-5M5 20h14" size={18} />
+                {L('land.download')}
+              </button>
+              {installHelp && (
+                <div id="install-help" className={s.footerText}>
+                  <p className={s.footerStep}>{L('land.installIphone')}</p>
+                  <p className={s.footerStep}>{L('land.installOther')}</p>
+                </div>
+              )}
+            </div>
+          )}
           {site && (site.support.phone || site.support.telegram) && (
             <div>
               <h3 className={s.footerHead}>{L('land.footContact')}</h3>

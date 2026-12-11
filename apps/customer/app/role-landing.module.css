@@ -104,16 +104,19 @@
 .closingTitle { margin: 0; font-size: 28px; line-height: 1.25; font-weight: 900; text-wrap: balance }
 
 .footer { padding: 44px 24px 22px; background: #2b1a0e; color: #f2e7da }
-.footerIn { max-width: 1072px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px }
+.footerIn { max-width: 1072px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 28px }
 .footerLogo { font-size: 20px; font-weight: 900; text-transform: uppercase; color: #fff }
 .footerText { margin: 8px 0 0; font-size: 14px; line-height: 21px }
 .footerHead { margin: 0 0 6px; font-size: 13px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; color: #fff }
 .footerLink { display: flex; align-items: center; min-height: 34px; color: #f2e7da; font-size: 14px; text-decoration: none; overflow-wrap: anywhere }
 a.footerLink:hover { color: #fff; text-decoration: underline }
+.footerBtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 10px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 900; text-align: left; cursor: pointer }
+.footerBtn:hover { background: rgba(255, 255, 255, 0.1) }
+.footerStep { margin: 10px 0 0 }
 .copy { max-width: 1072px; margin: 28px auto 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 13px }
 
 .lang:focus-visible, .menuBtn:focus-visible, .role:focus-visible, .navLink:focus-visible, .logo:focus-visible, .menuLink:focus-visible, .btnDark:focus-visible, .btnOutline:focus-visible, .headerCta:focus-visible, .qT:focus-visible { outline: 2px solid var(--ln-brown); outline-offset: 2px }
-.btnLight:focus-visible, .btnGhost:focus-visible, .footerLink:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+.btnLight:focus-visible, .btnGhost:focus-visible, .footerLink:focus-visible, .footerBtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
 
 @media (max-width: 1024px) {
   .nav, .headerIn > .langs { display: none }
