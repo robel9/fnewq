@@ -28,6 +28,8 @@ interface InstallPrompt extends Event { prompt: () => Promise<void> }
 
 const LANGS: Array<[Lang, string]> = [['en', 'English'], ['am', 'አማርኛ'], ['om', 'Afaan Oromoo']];
 const OWNER = '/owner?start=1', STAFF = '/staff', CUSTOMER = '/?start=1';
+// The footer's Sign in links open the sign-in form itself, not the language wheel or onboarding.
+const OWNER_SIGNIN = '/owner?signin=1', CUSTOMER_SIGNIN = '/?signin=1';
 
 const NAV: Array<[string, MessageKey]> = [['#how', 'land.navHow'], ['#business', 'land.navBusiness'], ['#pricing', 'land.navPricing'], ['#faq', 'land.navFaq']];
 const ROLES: Array<{ href: string; title: MessageKey; sub: MessageKey; icon: string }> = [
@@ -237,9 +239,9 @@ export function RoleLanding() {
           </nav>
           <nav aria-label={L('land.footSign')}>
             <h3 className={s.footerHead}>{L('land.footSign')}</h3>
-            <a href={OWNER} className={s.footerLink}>{L('land.footOwner')}</a>
+            <a href={OWNER_SIGNIN} className={s.footerLink}>{L('land.footOwner')}</a>
             <a href={STAFF} className={s.footerLink}>{L('land.footStaff')}</a>
-            <a href={CUSTOMER} className={s.footerLink}>{L('land.footCustomer')}</a>
+            <a href={CUSTOMER_SIGNIN} className={s.footerLink}>{L('land.footCustomer')}</a>
           </nav>
           {!installed && (
             <div>

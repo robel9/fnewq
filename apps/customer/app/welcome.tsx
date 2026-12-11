@@ -38,7 +38,7 @@ function savedLang(): Lang | null {
   return m && isLang(m[1]) ? m[1] : null;
 }
 
-export function Welcome({ shopCode }: { shopCode?: string }) {
+export function Welcome({ shopCode, signIn = false }: { shopCode?: string; signIn?: boolean }) {
   const router = useRouter();
   // The server renders English; a language saved earlier is applied after mount.
   const [startLang, setStartLang] = useState<Lang>('en');
@@ -48,7 +48,7 @@ export function Welcome({ shopCode }: { shopCode?: string }) {
   // Last real (not "coming soon") language the wheel passed over.
   const [ok, setOk] = useState<Lang>('en');
   // From a shop QR: language, then the shop page (DECISIONS 2026-11-21), then join / sign in.
-  const [step, setStep] = useState<'lang' | 'shop' | 'auth'>('lang');
+  const [step, setStep] = useState<'lang' | 'shop' | 'auth'>(signIn && !shopCode ? 'auth' : 'lang');
   const [chosen, setChosen] = useState<Lang>('en');
   // A line under the shop page's buttons (for a signed-in customer whose card could not be added).
   const [notice, setNotice] = useState<MessageKey | null>(null);

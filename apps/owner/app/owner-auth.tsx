@@ -64,10 +64,10 @@ function Frame({ lang, onLang, icon, title, help, children }: { lang: Lang; onLa
   );
 }
 
-export function OwnerAuth({ fromHome = false }: { fromHome?: boolean }) {
+export function OwnerAuth({ fromHome = false, signIn = false }: { fromHome?: boolean; signIn?: boolean }) {
   const [lang, setLang] = useState<Lang>('en');
   const L = (k: MessageKey, vars?: Record<string, string | number>) => t(lang, k, vars);
-  const [view, setView] = useState<View>(fromHome ? 'lang' : 'landing');
+  const [view, setView] = useState<View>(signIn ? 'signin' : fromHome ? 'lang' : 'landing');
   const [phone, setPhone] = useState('');
   const [pin, setPin] = useState('');
   const [otp, setOtp] = useState('');
